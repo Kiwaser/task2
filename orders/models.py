@@ -24,19 +24,15 @@ class Order(models.Model):
         (DONE, 'Выполнено'),
     ]
 
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
-                             related_name='orders', verbose_name='Автор')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='orders', verbose_name='Автор')
     title = models.CharField('Название', max_length=200)
     description = models.TextField('Описание')
-    # При удалении категории удаляются все её заявки
-    category = models.ForeignKey(Category, on_delete=models.CASCADE,
-                                 related_name='orders', verbose_name='Категория')
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='orders', verbose_name='Категория')
     image = models.ImageField('Фото помещения / план', upload_to='plans/')
     created_at = models.DateTimeField('Дата и время', auto_now_add=True)
     status = models.CharField('Статус', max_length=20, choices=STATUS_CHOICES, default=NEW)
     comment = models.TextField('Комментарий', blank=True)
-    design_image = models.ImageField('Изображение дизайна', upload_to='designs/',
-                                     blank=True, null=True)
+    design_image = models.ImageField('Изображение дизайна', upload_to='designs/', blank=True, null=True)
 
     class Meta:
         verbose_name = 'Заявка'
