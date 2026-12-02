@@ -305,3 +305,16 @@ input.is-invalid, select.is-invalid, textarea.is-invalid {
     color: #fff;
 }
 
+.thumb {
+    max-width: 160px;
+    max-height: 160px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.table td .thumb {
+    margin-bottom: 0.25rem;
+}

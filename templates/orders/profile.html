@@ -10,16 +10,31 @@
 <div class="table-wrap">
 <table class="table">
     <thead>
-        <tr><th>Дата и время</th><th>Название</th><th>Описание</th><th>Категория</th><th>Статус</th><th></th></tr>
+        <tr><th>Дата и время</th><th>Название</th><th>Описание</th><th>Категория</th><th>Статус</th><th>Дизайн</th><th></th></tr>
     </thead>
     <tbody>
     {% for order in orders %}
         <tr>
             <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
             <td>{{ order.title }}</td>
-            <td>{{ order.description|linebreaksbr }}{% if order.comment %}<div class="muted">Комментарий: {{ order.comment }}</div>{% endif %}</td>
+            <td>
+                {{ order.description|linebreaksbr }}
+                {% if order.comment %}
+                    <div class="muted">Комментарий: {{ order.comment }}</div>
+                {% endif %}
+            </td>
             <td>{{ order.category.name }}</td>
             <td><span class="badge badge--{{ order.status }}">{{ order.get_status_display }}</span></td>
+            <td>
+                {% if order.status == 'done' and order.design_image %}
+                    <a href="{{ order.design_image.url }}" target="_blank" rel="noopener">
+                        <img src="{{ order.design_image.url }}" alt="Готовый дизайн по заявке «{{ order.title }}»" class="thumb">
+                    </a>
+                    <div class="muted"><a href="{{ order.design_image.url }}" download>Скачать</a></div>
+                {% else %}
+                    <span class="muted">—</span>
+                {% endif %}
+            </td>
             <td>
                 {% if order.status == 'new' %}
                     <a class="btn btn--danger btn--small" href="{% url 'order_delete' order.pk %}">Удалить</a>
