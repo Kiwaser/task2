@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Заявка — Design.pro{% endblock %}
+{% block content %}
+<p><a href="{% url 'admin_panel' %}">← К списку заявок</a></p>
+<section class="card">
+    <h1>{{ order.title }}</h1>
+    <p class="muted">{{ order.created_at|date:"d.m.Y H:i" }} · {{ order.user.full_name }} ({{ order.user.username }}) · {{ order.category.name }}</p>
+    <p><span class="badge badge--{{ order.status }}">{{ order.get_status_display }}</span></p>
+    <p>{{ order.description|linebreaksbr }}</p>
+    <h3>Фото помещения / план</h3>
+    <img src="{{ order.image.url }}" alt="План" class="detail-img">
+    {% if order.comment %}<p><strong>Комментарий:</strong> {{ order.comment }}</p>{% endif %}
+    {% if order.design_image %}
+        <h3>Готовый дизайн</h3>
+        <img src="{{ order.design_image.url }}" alt="Дизайн" class="detail-img">
+    {% endif %}
+</section>
+
+{% if order.status == 'new' %}
+<div class="grid grid--two">
+    <section class="card">
+        <h2>Принять в работу</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="action" value="progress">
+            {% include 'includes/field.html' with field=progress_form.comment %}
+            <button type="submit" class="btn">Принять в работу</button>
+        </form>
+    </section>
+    <section class="card">
+        <h2>Выполнено</h2>
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="action" value="done">
+            {% include 'includes/field.html' with field=done_form.design_image %}
+            <button type="submit" class="btn">Отметить выполненной</button>
+        </form>
+    </section>
+</div>
+{% else %}
+    <p class="muted">Статус этой заявки изменить нельзя.</p>
+{% endif %}
+{% endblock %}

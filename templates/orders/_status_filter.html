@@ -1,0 +1,7 @@
+<div class="filter">
+    <span>Фильтр по статусу:</span>
+    <a href="{% url url_name %}" class="chip{% if not current_status %} chip--active{% endif %}">Все</a>
+    {% for value, label in statuses %}
+        <a href="{% url url_name %}?status={{ value }}" class="chip{% if current_status == value %} chip--active{% endif %}">{{ label }}</a>
+    {% endfor %}
+</div>

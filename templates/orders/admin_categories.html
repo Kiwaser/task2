@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Категории — Design.pro{% endblock %}
+{% block content %}
+<h1>Категории заявок</h1>
+<div class="grid grid--two">
+    <section class="card">
+        <h2>Добавить категорию</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% include 'includes/field.html' with field=form.name %}
+            <button type="submit" class="btn">Добавить</button>
+        </form>
+    </section>
+    <section class="card">
+        <h2>Существующие категории</h2>
+        {% if categories %}
+        <table class="table">
+            <tbody>
+            {% for category in categories %}
+                <tr>
+                    <td>{{ category.name }}</td>
+                    <td><a class="btn btn--danger btn--small" href="{% url 'admin_category_delete' category.pk %}">Удалить</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="muted">Категорий нет.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация — Design.pro{% endblock %}
+{% block content %}
+<section class="card card--narrow">
+    <h1>Регистрация</h1>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            {% include 'includes/field.html' with field=field %}
+        {% endfor %}
+        <button type="submit" class="btn">Зарегистрироваться</button>
+    </form>
+    <p class="muted">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Панель администратора — Design.pro{% endblock %}
+{% block content %}
+<h1>Панель администратора</h1>
+<p><a class="btn btn--outline" href="{% url 'admin_categories' %}">Управление категориями</a></p>
+
+{% include 'orders/_status_filter.html' with url_name='admin_panel' %}
+
+{% if orders %}
+<div class="table-wrap">
+<table class="table">
+    <thead>
+        <tr><th>Дата и время</th><th>Пользователь</th><th>Название</th><th>Категория</th><th>Статус</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for order in orders %}
+        <tr>
+            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ order.user.full_name }} ({{ order.user.username }})</td>
+            <td>{{ order.title }}</td>
+            <td>{{ order.category.name }}</td>
+            <td><span class="badge badge--{{ order.status }}">{{ order.get_status_display }}</span></td>
+            <td><a class="btn btn--small" href="{% url 'admin_order_detail' order.pk %}">Открыть</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+    <p class="muted">Заявок не найдено.</p>
+{% endif %}
+{% endblock %}
